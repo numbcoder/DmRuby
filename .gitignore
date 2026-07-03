@@ -8,3 +8,9 @@
 /tmp/
 dmRuby-1.0.1.gem
 *.gem
+ext/Makefile
+ext/dm_lib_path.rb
+ext/mkmf.log
+ext/*.o
+ext/*.so
+ext/extconf.h

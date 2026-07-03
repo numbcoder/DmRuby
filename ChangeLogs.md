@@ -8,6 +8,12 @@
 
 ## Change Logs
 
+- dmRuby v1.0.9
+
+  1、gem 内置 Linux x86_64 DM 客户端，不再强制依赖外部 DM_HOME；
+
+  2、修复 Git/path 源码开发模式下 native extension 的加载。
+
 - dmRuby v1.0.8
 
   1、修改查询选项中密码明文显示的问题。

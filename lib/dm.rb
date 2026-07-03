@@ -34,7 +34,15 @@ module Dm
   # Add a load path to the one retrieved from pg_config
   add_dll_path.call(DM_LIB_PATH) do
     require 'dm/error'
-    require 'dm/dm_ext'
+    begin
+      require 'dm/dm_ext'
+    rescue LoadError => error
+      source_extension = File.expand_path('../ext/dm_ext', __dir__)
+      extension_file = "#{source_extension}.#{RbConfig::CONFIG['DLEXT']}"
+      raise error unless File.file?(extension_file)
+
+      require source_extension
+    end
     require 'dm/result'
     require 'dm/client'
     require 'dm/field'

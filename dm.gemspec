@@ -21,7 +21,17 @@ Dm::GEMSPEC = Gem::Specification.new do |s|
   }
   s.required_ruby_version = '>= 2.0.0'
 
-  s.files = Dir.glob('ext/*')+Dir.glob('lib/*')+Dir.glob('lib/dm/*')+Dir.glob('./*')
+  s.files = Dir[
+    "ext/*.{c,h,rb}",
+    "lib/**/*.rb",
+    "dm_home/include/*",
+    "dm_home/bin/libdmdpi.so",
+    "dm_home/bin/dependencies/*.so",
+    "ChangeLogs.md",
+    "LICENSE.txt",
+    "README.md"
+  ]
+  s.require_paths = ["lib"]
 
   s.metadata['msys2_mingw_dependencies'] = 'libmariadbclient'
 

@@ -14,16 +14,21 @@
 gem build dm.gemspec
 ```
 
-2、ruby-dm安装：
-方式一：配置DM_HOME,DM_HOME是达梦数据库的安装目录，配置完成后使用命令 
+2、Linux x86_64 默认使用 gem 内置的 DM 客户端，直接安装：
 
 ```
-gem install ruby-dm-x.x.x.gem
+gem install dmRuby-x.x.x.gem
 ```
 
-方式二：直接指定dpi的目录
+也可以配置 `DM_HOME` 使用外部客户端：
 
 ```
-gem install ruby-dm-x.x.x.gem -- --with-dm-include=E:\dmdbms\include --with-dm-lib=E:\dmdbms\drivers\dpi
+DM_HOME=/path/to/dm_home gem install dmRuby-x.x.x.gem
+```
+
+或者直接指定 DPI 的目录：
+
+```
+gem install dmRuby-x.x.x.gem -- --with-dm-include=/path/to/include --with-dm-lib=/path/to/bin
 ```
 
